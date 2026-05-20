@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAM POWER 7 | OFFICIAL WEBSITE</title>
+    <!-- Modern & Clean Gaming Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #ff5500;
+            --bg-dark: #060606;
+            --bg-card: #121212;
+            --text-main: #ffffff;
+            --text-gray: #aaaaaa;
+            --blue-theme: #00d2ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Clean Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #060606; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+        /* Navigation Bar Styles */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: #0a0a0a;
+            border-bottom: 2px solid var(--primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(255, 85, 0, 0.15);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Desktop Navigation Links */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-links button {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 8px 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-links button.active, .nav-links button:hover {
+            color: var(--primary);
+            background: rgba(255, 85, 0, 0.1);
+            text-shadow: 0 0 8px var(--primary);
+        }
+
+        /* Mobile Three-Lines Hamburger Menu Button */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        /* Hamburger Active Animations */
+        .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); background-color: var(--primary); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -7px); background-color: var(--primary); }
+
+        /* Hidden Admin Portal Dot Trigger */
+        .three-dots-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .three-dots-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.6rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: 0.3s;
+        }
+
+        .three-dots-btn:hover { color: var(--primary); }
+
+        .three-dots-dropdown {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 40px;
+            background: #111111;
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            min-width: 150px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.7);
+            z-index: 1002;
+        }
+
+        .three-dots-dropdown button {
+            width: 100%;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .three-dots-dropdown button:hover { background: var(--primary); color: #000000; }
+        /* Page Frame Canvas Layout */
+        .page {
+            display: none;
+            padding: 100px 5% 60px 5%;
+            min-height: 100vh;
+            animation: fadeIn 0.3s ease-in-out forwards;
+        }
+
+        .page.active-page { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sec-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .sec-title span { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+        /* Home Page Sections */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .p7-main-dp {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 25px var(--primary);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .hero-section h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .hero-section h1 span { color: var(--primary); text-shadow: 0 0 15px var(--primary); }
+        .hero-section p { font-size: 1.3rem; color: var(--text-gray); max-width: 600px; margin-bottom: 30px; line-height: 1.4; }
+
+        /* Counter Box Matrix */
+        .counters-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .stat-card {
+            background: #0f0f0f;
+            border: 1px solid #222222;
+            border-left: 3px solid var(--primary);
+            padding: 12px;
+            border-radius: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: left;
+        }
+
+        .stat-card span {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--primary);
+            text-shadow: 0 0 8px var(--primary);
+            margin-top: 5px;
+        }
+
+        .p7-btn {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--text-main);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .p7-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--primary);
+            color: #000000;
+            transform: translateY(-2px);
+        }
+
+        /* Clean Cards Grid Setup */
+        .p7-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .p7-card {
+            background: var(--bg-card);
+            border: 1px solid #1f1f1f;
+            border-radius: 6px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .p7-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(255, 85, 0, 0.15);
+            transform: translateY(-4px);
+        }
+
+        /* Initial Name DP Avatar Engine Styles */
+        .card-img, .card-name-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            margin: 0 auto 15px auto;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-name-avatar {
+            background: #1c0a02;
+            color: var(--primary);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 900;
+            line-height: 96px; 
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255,85,0,0.5);
+        }
+
+        /* Blue Theme for Collaboration Cards */
+        .collab-card { border-bottom: 3px solid var(--blue-theme); }
+        .collab-card .card-img, .collab-card .card-name-avatar {
+            border-color: var(--blue-theme);
+            color: var(--blue-theme);
+            background: #02121c;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+        
+        .p7-card h3 { font-size: 1.6rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;}
+        .p7-card .role { color: var(--primary); font-weight: bold; font-size: 1rem; text-transform: uppercase; margin-bottom: 12px; }
+        .p7-card .owner-name { color: var(--blue-theme); font-weight: bold; font-size: 1rem; text-transform: uppercase; margin-bottom: 12px; }
+        
+        .tg-link {
+            color: #0088cc;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        .tg-link:hover { text-decoration: underline; }
+
+        /* Forms Box Setup */
+        .form-box {
+            max-width: 550px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 30px 20px;
+            border-radius: 6px;
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+        }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 6px; font-size: 1rem; color: var(--text-gray); text-transform: uppercase; }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #181818;
+            border: 1px solid #282828;
+            color: #ffffff;
+            border-radius: 4px;
+            font-size: 1.05rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .admin-locked-zone {
+            background: #0a0705;
+            border: 1px dashed var(--primary);
+        }
+
+        .app-item {
+            background: #181818;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .app-item p { margin-bottom: 5px; font-size: 1rem; }
+        .app-item strong { color: var(--primary); }
+
+        footer {
+            text-align: center;
+            padding: 40px 15px;
+            background: #030303;
+            border-top: 1px solid #111111;
+            color: var(--text-gray);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        footer a { color: var(--primary); text-decoration: none; font-weight: bold;}
+
+        /* Mobile View Menu System Media Queries */
+        @media screen and (max-width: 768px) {
+            .hamburger { display: flex; }
+            
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 67px;
+                flex-direction: column;
+                background: #0a0a0a;
+                width: 75%;
+                height: calc(100vh - 67px);
+                text-align: center;
+                padding: 40px 0;
+                gap: 20px;
+                border-left: 2px solid var(--primary);
+                transition: 0.4s ease;
+                box-shadow: -10px 10px 30px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.open { right: 0; }
+            .nav-links button { width: 100%; font-size: 1.25rem; padding: 12px 0; }
+            .hero-section h1 { font-size: 2.4rem; }
+            .hero-section p { font-size: 1.15rem; }
+            .sec-title { font-size: 2rem; }
+            .counters-container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- MAIN NAVIGATION BAR -->
+    <nav>
+        <div class="logo">TEAM <span>P7</span></div>
+        
+        <div class="nav-actions">
+            <!-- Navigation Menu with Dedicated Broadcast Section -->
+            <ul class="nav-links" id="navMenu">
+                <li><button class="nav-tab active" onclick="switchPage('home-page', this)">Home</button></li>
+                <li><button class="nav-tab" onclick="switchPage('services-page', this)">Services</button></li>
+                <li><button class="nav-tab" onclick="switchPage('roster-page', this)">Roster</button></li>
+                <li><button class="nav-tab" onclick="switchPage('collab-page', this)">Partners</button></li>
+                <li><button class="nav-tab" onclick="switchPage('broadcast-page', this)">Broadcast</button></li>
+                <li><button class="nav-tab" onclick="switchPage('apply-page', this)">Join Clan</button></li>
+            </ul>
+
+            <!-- Hidden Admin Portal Trigger Box (Three-Dot Menu) -->
+            <div class="three-dots-container">
+                <button class="three-dots-btn" onclick="toggleThreeDotsMenu()" title="Admin Control">⋮</button>
+                <div class="three-dots-dropdown" id="dotsDropdown">
+                    <button onclick="triggerAdminPortalViaDots()">Admin Portal</button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HOME PAGE -->
+    <div id="home-page" class="page active-page">
+        <div class="hero-section">
+            <!-- TEAM P7 MAIN OFFICIAL LOGO -->
+            <img class="p7-main-dp" src="https://kommodo.ai/i/phppJNtjlyOp40PhuYnW" alt="Team P7 Official Logo">
+            <h1>TEAM <span>POWER 7</span></h1>
+            <p>Welcome to the Official Web Portal. The ultimate and biggest banning clan ruling Instagram. Rule through skill and absolute dominance.</p>
+            
+            <!-- Realtime Counters Grid -->
+            <div class="counters-container">
+                <div class="stat-card">
+                    Total Members
+                    <span id="member-count-badge">3</span>
+                </div>
+                <div class="stat-card">
+                    Partner Teams
+                    <span id="collab-count-badge">1</span>
+                </div>
+            </div>
+            
+            <button class="p7-btn" onclick="switchPage('services-page', document.querySelectorAll('.nav-tab')[1])">Our Services</button>
+        </div>
+    </div>
+
+    <!-- PAGE 2: SERVICES PAGE (Paid Redirections) -->
+    <div id="services-page" class="page">
+        <h2 class="sec-title">Paid <span>Services</span></h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-gray); font-size: 1.2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Need professional help? Select your options below. Submitting will open Telegram directly to our main handles.</p>
+        
+        <div class="form-box">
+            <form id="servicesForm">
+                <div class="form-group">
+                    <label>Choose Service Type</label>
+                    <select id="service-type" required>
+                        <option value="Premium Target Banning Service">Premium Target Banning Service</option>
+                        <option value="Account Recovery Protocol">Account Unbanning Service</option>
+                        <option value="Other Custom Assistance">Other Assistance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Target Account Link / Username</label>
+                    <input type="text" id="service-target" placeholder="e.g. @username or link" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Telegram Handle</label>
+                    <input type="text" id="service-client" placeholder="e.g. @yourhandle" required>
+                </div>
+                <button type="submit" class="p7-btn" style="width: 100%;">Order On Telegram</button>
+            </form>
+        </div>
+    </div>
+    <!-- PAGE 3: TEAM ROSTER PAGE -->
+    <div id="roster-page" class="page">
+        <h2 class="sec-title">Official <span>Roster</span></h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-gray); font-size: 1.2rem;">Our verified clan team members and operators.</p>
+        
+        <div class="p7-grid" id="roster-grid">
+            <!-- STATIC MEMBER: PHOENIX -->
+            <div class="p7-card">
+                <img class="card-img" src="https://kommodo.ai/i/wzAEPUAbaERTo9cuUhGv" alt="Phoenix Profile">
+                <h3>PHOENIX</h3>
+                <div class="role">Owner / Founder</div>
+                <a href="https://t.me/banningod" target="_blank" class="tg-link">TG: @banningod</a> 
+            </div>
+
+            <!-- STATIC MEMBER: KEROX -->
+            <div class="p7-card">
+                <img class="card-img" src="https://kommodo.ai/i/QMZXjqel84JUqj9gYc0J" alt="Kerox Profile">
+                <h3>KEROX</h3>
+                <div class="role">Co-Owner</div>
+                <a href="https://t.me/banningod" target="_blank" class="tg-link">TG: @banningod</a>
+            </div>
+
+            <!-- STATIC MEMBER: ARNAV -->
+            <div class="p7-card">
+                <img class="card-img" src="https://placehold.co/110x110/ff5500/000?text=ARNAV" alt="Arnav Profile">
+                <h3>ARNAV</h3>
+                <div class="role">Co-Owner / Lead Dev</div>
+                <a href="https://t.me/ar9fx" target="_blank" class="tg-link">TG: @ar9fx</a>
+            </div>
+
+            <!-- Dynamic new members from admin panel will show up down here -->
+        </div>
+    </div>
+
+    <!-- PAGE 4: COLLABORATIONS & PARTNERS PAGE -->
+    <div id="collab-page" class="page">
+        <h2 class="sec-title">Our <span>Partners</span></h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-gray); font-size: 1.2rem;">Official teams and clans collaborating with Team P7.</p>
+        
+        <div class="p7-grid" id="collab-grid">
+            <!-- BASE PARTNER: TEAM ALPHA -->
+            <div class="p7-card collab-card">
+                <img class="card-img" src="https://placehold.co/110x110/00d2ff/000?text=ALPHA" alt="Team Alpha Logo">
+                <h3>TEAM ALPHA</h3>
+                <div class="owner-name">Owner: ROLEX</div>
+                <a href="https://t.me/banningod" target="_blank" class="tg-link" style="color: var(--blue-theme);">Contact Team</a>
+            </div>
+
+            <!-- Dynamic new partners from admin panel will show up down here -->
+        </div>
+    </div>
+
+    <!-- PAGE 5: DEDICATED BROADCAST CHANNEL PAGE -->
+    <div id="broadcast-page" class="page">
+        <h2 class="sec-title">Official <span>Broadcast</span></h2>
+        <p style="text-align: center; margin-bottom: 20px; color: var(--text-gray); font-size: 1.2rem;">Stay updated with our live announcements, proof leaks, and operations updates.</p>
+        
+        <div class="form-box" style="text-align: center; padding: 40px 20px;">
+            <div style="font-size: 4rem; color: var(--primary); margin-bottom: 15px;">📢</div>
+            <h3 style="font-family: 'Orbitron'; margin-bottom: 10px; font-size: 1.8rem; letter-spacing: 1px;">@tpower7</h3>
+            <p style="color: var(--text-gray); font-size: 1.1rem; margin-bottom: 25px;">Join our main telegram channel to see real-time updates and community announcements.</p>
+            
+            <a href="https://t.me/tpower7" target="_blank" class="p7-btn" style="display: inline-block; text-decoration: none; width: 100%;">Join Channel Now</a>
+        </div>
+    </div>
+
+    <!-- PAGE 6: JOIN CLAN RECRUITMENT PAGE -->
+    <div id="apply-page" class="page">
+        <h2 class="sec-title">Join <span>Our Clan</span></h2>
+        <p style="text-align: center; margin-bottom: 40px; color: var(--text-gray); font-size: 1.2rem;">Fill out the form below to submit your application to the team leadership.</p>
+        
+        <div class="form-box">
+            <form id="recruitmentForm">
+                <div class="form-group">
+                    <label>Your Name / Handle</label>
+                    <input type="text" id="app-name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Telegram / Instagram Username</label>
+                    <input type="text" id="app-handle" placeholder="e.g. @username" required>
+                </div>
+                <div class="form-group">
+                    <label>WhatsApp Number (With Country Code)</label>
+                    <input type="text" id="app-contact" placeholder="e.g. +91 99999 99999" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Experience / Skills</label>
+                    <textarea id="app-skills" rows="4" placeholder="Tell us about your tools, methods, or why we should pick you..." required></textarea>
+                </div>
+                <button type="submit" class="p7-btn" style="width: 100%;">Submit Application</button>
+            </form>
+        </div>
+    </div>
+    <!-- PAGE 7: ADMIN PORTAL SECURE TERMINAL (HIDDEN CONTROL BASE) -->
+    <div id="admin-page" class="page">
+        <h2 class="sec-title">Admin <span>Control Base</span></h2>
+        
+        <div class="form-box admin-locked-zone">
+            <!-- Simple Password Authentication Screen -->
+            <div id="admin-auth-screen">
+                <div style="text-align: center; margin-bottom: 20px; color: #ff3333; font-family: 'Orbitron'; font-weight: bold; letter-spacing: 1px;">
+                    ⚠️ CAUTION: ACCESS RESTRICTED TO CLAN LEADERS ONLY
+                </div>
+                <div class="form-group">
+                    <label>Enter Admin Password</label>
+                    <input type="password" id="admin-password-field" placeholder="••••••••">
+                </div>
+                <button onclick="attemptAdminLogin()" class="p7-btn" style="width: 100%;">Verify Password</button>
+            </div>
+
+            <!-- Controlled Panel Frame Dashboard (Revealed After Password) -->
+            <div id="admin-mainframe" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: var(--primary); text-transform: uppercase; font-family: 'Orbitron'; letter-spacing: 1px;">Roster Controls</h3>
+                    <span style="color: #00ff00; font-family: 'Orbitron'; font-size: 0.9rem;">● ACTIVE</span>
+                </div>
+                
+                <!-- SECTION A: ADD NEW ROSTER MEMBERS -->
+                <div class="form-group">
+                    <label>Member Name</label>
+                    <input type="text" id="m-name" placeholder="e.g. Shadow">
+                </div>
+                <div class="form-group">
+                    <label>Assigned Role</label>
+                    <input type="text" id="m-role" placeholder="e.g. Moderator / Member">
+                </div>
+                <div class="form-group">
+                    <label>Telegram Username</label>
+                    <input type="text" id="m-tg" placeholder="e.g. @shadow_p7">
+                </div>
+                <div class="form-group">
+                    <label>Photo URL (Leave blank for Auto-Name Avatar)</label>
+                    <input type="text" id="m-img" placeholder="https://example.com/avatar.jpg">
+                </div>
+                <button onclick="submitNewMemberToRoster()" class="p7-btn" style="width: 100%; background: var(--primary); color: #000; font-weight: bold; margin-bottom: 15px;">Add Member To Website</button>
+                
+                <div style="height: 1px; background: #222; margin: 25px 0;"></div>
+                
+                <!-- SECTION B: ADD NEW PARTNERS (COLLABORATIONS) -->
+                <h3 style="color: var(--blue-theme); text-transform: uppercase; font-family: 'Orbitron'; margin-bottom: 20px; letter-spacing: 1px;">Partner Controls</h3>
+                
+                <div class="form-group">
+                    <label>Partner Team Name</label>
+                    <input type="text" id="c-name" placeholder="e.g. TEAM BETA">
+                </div>
+                <div class="form-group">
+                    <label>Owner Name</label>
+                    <input type="text" id="c-owner" placeholder="e.g. ROLEX">
+                </div>
+                <div class="form-group">
+                    <label>Partner Telegram Link</label>
+                    <input type="text" id="c-link" placeholder="e.g. https://t.me/banningod">
+                </div>
+                <div class="form-group">
+                    <label>Partner Logo URL (Leave blank for Auto-Name Avatar)</label>
+                    <input type="text" id="c-img" placeholder="https://example.com/logo.jpg">
+                </div>
+                <button onclick="submitNewCollaboration()" class="p7-btn" style="width: 100%; border-color: var(--blue-theme); margin-bottom: 15px;">Add Partner To Website</button>
+
+                <div style="height: 1px; background: #222; margin: 25px 0;"></div>
+                
+                <!-- SECTION C: INCOMING RECRUITMENT LOGS -->
+                <h3 style="color: var(--primary); text-transform: uppercase; font-family: 'Orbitron'; margin-bottom: 25px; letter-spacing: 1px;">Join Applications Log</h3>
+                <div id="admin-applications-log" style="max-height: 280px; overflow-y: auto; margin-bottom: 25px; border: 1px solid #222; padding: 10px; background: #050505;">
+                    <p style="color: var(--text-gray); text-align: center;">No clan applications found in database.</p>
+                </div>
+
+                <button onclick="terminateAdminSession()" class="p7-btn" style="width: 100%; border-color: #333; color: #888;">Logout From Admin Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL SIMPLE SYSTEM FOOTER -->
+    <footer>
+        <p style="margin-bottom: 10px; font-family: 'Orbitron'; letter-spacing: 1px;">Official Bot: <a href="https://t.me/team_power_7_bot" target="_blank">@team_power_7_bot</a></p>
+        <p style="margin-bottom: 10px;">Main Channel: <a href="https://t.me/tpower7" target="_blank">@tpower7</a></p>
+        <p style="margin-bottom: 25px;">Support Mail: <a href="mailto:teampower7@gmail.com">teampower7@gmail.com</a></p>
+        <div style="height: 1px; background: #111; margin: 20px 0;"></div>
+        <p style="font-size: 0.95rem; color: #444; font-family: 'Orbitron'; letter-spacing: 1px;">&copy; 2026 TEAM POWER 7. Site created by Arnav (@ar9fx).</p>
+    </footer>
+    <!-- INTERACTIVE JAVASCRIPT SYSTEM CORE ENGINE -->
+    <script>
+        // LocalStorage memory for caching items locally
+        let dynamicMembers = JSON.parse(localStorage.getItem('p7_cached_members')) || [];
+        let dynamicCollabs = JSON.parse(localStorage.getItem('p7_cached_collabs')) || [];
+        let internalApplications = JSON.parse(localStorage.getItem('p7_cached_apps')) || [];
+
+        window.onload = function() {
+            refreshMainframesAndCounters();
+        };
+
+        // Mobile Menu Open/Close Controls
+        function toggleMobileMenu() {
+            const menu = document.getElementById('navMenu');
+            const btn = document.getElementById('hamburgerBtn');
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('navMenu').classList.remove('open');
+            document.getElementById('hamburgerBtn').classList.remove('open');
+        }
+
+        // Hidden Portal Dropdown Menu Toggle
+        function toggleThreeDotsMenu() {
+            const dropdown = document.getElementById('dotsDropdown');
+            dropdown.style.display = (dropdown.style.display === 'block') ? 'none' : 'block';
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.matches('.three-dots-btn')) {
+                document.getElementById('dotsDropdown').style.display = 'none';
+            }
+        });
+
+        function triggerAdminPortalViaDots() {
+            switchPage('admin-page', null);
+            const buttons = document.querySelectorAll('.nav-tab');
+            buttons.forEach(b => b.classList.remove('active'));
+        }
+
+        // Page Switching System with Smooth Scrolling
+        function switchPage(pageId, buttonElement) {
+            closeMobileMenu();
+
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active-page'));
+            
+            document.getElementById(pageId).classList.add('active-page');
+
+            if (buttonElement) {
+                const buttons = document.querySelectorAll('.nav-tab');
+                buttons.forEach(b => b.classList.remove('active'));
+                buttonElement.classList.add('active');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Paid Services Order Form Redirection to Telegram
+        document.getElementById('servicesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const type = document.getElementById('service-type').value;
+            const target = document.getElementById('service-target').value;
+            const client = document.getElementById('service-client').value;
+
+            const messageText = `Hello Team P7! I want to order a service.%0A%0A*Service:* ${type}%0A*Target:* ${target}%0A*My Handle:* ${client}`;
+            
+            window.open(`https://t.me/banningod?text=${messageText}`, '_blank');
+            this.reset();
+        });
+
+        // Clan Recruitment Application Logging System
+        document.getElementById('recruitmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newApp = {
+                name: document.getElementById('app-name').value.trim(),
+                handle: document.getElementById('app-handle').value.trim(),
+                contact: document.getElementById('app-contact').value.trim(),
+                skills: document.getElementById('app-skills').value.trim(),
+                timestamp: new Date().toLocaleString()
+            };
+
+            internalApplications.push(newApp);
+            localStorage.setItem('p7_cached_apps', JSON.stringify(internalApplications));
+            
+            alert("Application submitted successfully! It has been logged in the Admin Panel.");
+            this.reset();
+            renderApplicationsInsideAdmin();
+        });
+
+        // Simple Admin Password Authentication
+        function attemptAdminLogin() {
+            const entryField = document.getElementById('admin-password-field').value;
+            if (entryField === "teamp7pheonix") {
+                document.getElementById('admin-auth-screen').style.display = 'none';
+                document.getElementById('admin-mainframe').style.display = 'block';
+                renderApplicationsInsideAdmin();
+                refreshMainframesAndCounters(); 
+            } else {
+                alert("ACCESS DENIED: Wrong Password!");
+            }
+        }
+
+        function terminateAdminSession() {
+            document.getElementById('admin-auth-screen').style.display = 'block';
+            document.getElementById('admin-mainframe').style.display = 'none';
+            document.getElementById('admin-password-field').value = '';
+            refreshMainframesAndCounters();
+        }
+
+        // AUTOMATIC NAME INITIAL AVATAR GENERATION
+        function generateAvatarGraphic(nameString) {
+            const initialLetter = nameString.trim().charAt(0).toUpperCase() || 'P';
+            return `<div class="card-name-avatar">${initialLetter}</div>`;
+        }
+
+        // Sync Dashboard changes and recalculate Total Live Counts
+        function refreshMainframesAndCounters() {
+            const rosterGrid = document.getElementById('roster-grid');
+            const collabGrid = document.getElementById('collab-grid');
+            const isAdminLoggedIn = document.getElementById('admin-mainframe').style.display === 'block';
+
+            const dynamicRosterItems = document.querySelectorAll('.dynamic-roster-item');
+            dynamicRosterItems.forEach(item => item.remove());
+
+            dynamicMembers.forEach((member, index) => {
+                const avatarMediaBlock = member.img ? `<img class="card-img" src="${member.img}" alt="${member.name} PFP">` : generateAvatarGraphic(member.name);
+                
+                const cardMarkup = `
+                    <div class="p7-card dynamic-roster-item">
+                        ${avatarMediaBlock}
+                        <h3>${member.name.toUpperCase()}</h3>
+                        <div class="role">${member.role}</div>
+                        <a href="https://t.me/${member.tg.replace('@','').replace('/','')}" target="_blank" class="tg-link">TG: ${member.tg}</a>
+                        ${isAdminLoggedIn ? `<br><br><button onclick="purgeMember(${index})" style="background:#cc0000; border:none; padding:8px; color:#fff; font-weight:bold; cursor:pointer; width:100%; margin-top:10px;">REMOVE MEMBER</button>` : ''}
+                    </div>
+                `;
+                rosterGrid.insertAdjacentHTML('beforeend', cardMarkup);
+            });
+
+            const dynamicCollabItems = document.querySelectorAll('.dynamic-collab-item');
+            dynamicCollabItems.forEach(item => item.remove());
+
+            dynamicCollabs.forEach((collab, index) => {
+                const avatarMediaBlock = collab.img ? `<img class="card-img" src="${collab.img}" alt="${collab.name} Logo">` : generateAvatarGraphic(collab.name);
+                
+                const cardMarkup = `
+                    <div class="p7-card collab-card dynamic-collab-item">
+                        ${avatarMediaBlock}
+                        <h3>${collab.name.toUpperCase()}</h3>
+                        <div class="owner-name">Owner: ${collab.owner.toUpperCase()}</div>
+                        <a href="${collab.link}" target="_blank" class="tg-link" style="color: var(--blue-theme);">Contact Team</a>
+                        ${isAdminLoggedIn ? `<br><br><button onclick="purgeCollaboration(${index})" style="background:#cc0000; border:none; padding:8px; color:#fff; font-weight:bold; cursor:pointer; width:100%; margin-top:10px;">TERMINATE PARTNER</button>` : ''}
+                    </div>
+                `;
+                collabGrid.insertAdjacentHTML('beforeend', cardMarkup);
+            });
+
+            // Base static roster = 3 (Phoenix, Kerox, Arnav)
+            document.getElementById('member-count-badge').innerText = 3 + dynamicMembers.length;
+            // Base static partners = 1 (Team Alpha)
+            document.getElementById('collab-count-badge').innerText = 1 + dynamicCollabs.length;
+        }
+
+        // ADMIN CONTROLS: SUBMIT MEMBER TO ROSTER
+        function submitNewMemberToRoster() {
+            const name = document.getElementById('m-name').value.trim();
+            const role = document.getElementById('m-role').value.trim();
+            const tg = document.getElementById('m-tg').value.trim();
+            const img = document.getElementById('m-img').value.trim();
+
+            if (!name || !role || !tg) {
+                alert("Error: Please fill in Name, Role, and Telegram handle.");
+                return;
+            }
+
+            dynamicMembers.push({ name, role, tg, img });
+            localStorage.setItem('p7_cached_members', JSON.stringify(dynamicMembers));
+
+            document.getElementById('m-name').value = '';
+            document.getElementById('m-role').value = '';
+            document.getElementById('m-tg').value = '';
+            document.getElementById('m-img').value = '';
+
+            refreshMainframesAndCounters();
+            alert(`Member ${name} added to the website successfully.`);
+        }
+
+        function purgeMember(index) {
+            if (confirm("Are you sure you want to remove this member?")) {
+                dynamicMembers.splice(index, 1);
+                localStorage.setItem('p7_cached_members', JSON.stringify(dynamicMembers));
+                refreshMainframesAndCounters();
+            }
+        }
+
+        // ADMIN CONTROLS: SUBMIT PARTNER TO WEBSITE
+        function submitNewCollaboration() {
+            const name = document.getElementById('c-name').value.trim();
+            const owner = document.getElementById('c-owner').value.trim();
+            let link = document.getElementById('c-link').value.trim();
+            const img = document.getElementById('c-img').value.trim();
+
+            if (!name || !owner) {
+                alert("Error: Please fill in Partner Team Name and Owner Name.");
+                return;
+            }
+
+            if (!link) { link = "https://t.me/banningod"; }
+
+            dynamicCollabs.push({ name, owner, link, img });
+            localStorage.setItem('p7_cached_collabs', JSON.stringify(dynamicCollabs));
+
+            document.getElementById('c-name').value = '';
+            document.getElementById('c-owner').value = '';
+            document.getElementById('c-link').value = '';
+            document.getElementById('c-img').value = '';
+
+            refreshMainframesAndCounters();
+            alert(`Partner ${name} added to the website successfully.`);
+        }
+
+        function purgeCollaboration(index) {
+            if (confirm("Are you sure you want to remove this partner?")) {
+                dynamicCollabs.splice(index, 1);
+                localStorage.setItem('p7_cached_collabs', JSON.stringify(dynamicCollabs));
+                refreshMainframesAndCounters();
+            }
+        }
+
+        function renderApplicationsInsideAdmin() {
+            const container = document.getElementById('admin-applications-log');
+            if (internalApplications.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-gray); text-align: center;">No clan applications found in database.</p>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            internalApplications.forEach((app, index) => {
+                const logsBlock = `
+                    <div class="app-item">
+                        <p><strong>Time:</strong> ${app.timestamp}</p>
+                        <p><strong>Name:</strong> ${app.name}</p>
+                        <p><strong>Username:</strong> ${app.handle}</p>
+                        <p><strong>Contact:</strong> ${app.contact}</p>
+                        <p><strong>Skills:</strong> ${app.skills}</p>
+                        <button onclick="purgeApplication(${index})" style="background:none; border:none; color:#ff3333; text-decoration:underline; cursor:pointer; font-weight:bold; margin-top:5px; font-size:0.9rem;">DELETE LOG</button>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', logsBlock);
+            });
+        }
+
+        function purgeApplication(index) {
+            internalApplications.splice(index, 1);
+            localStorage.setItem('p7_cached_apps', JSON.stringify(internalApplications));
+            renderApplicationsInsideAdmin();
+        }
+    </script>
+</body>
+</html>
